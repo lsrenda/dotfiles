@@ -89,3 +89,15 @@ alias rasperry="ssh lucho@192.168.100.163"
 help(){
   "$@" --help 2>&1 | bat -pl help
 }
+
+aiup() {
+  omniroute > /tmp/omniroute.log 2>&1 &
+  sleep 6
+  HEADROOM_TELEMETRY=off ANTHROPIC_TARGET_API_URL=http://localhost:20128 headroom proxy --port 8787 > /tmp/headroom.log 2>&1 &
+  echo "OmniRoute + Headroom running (logs in /tmp/omniroute.log, /tmp/headroom.log)"
+}
+
+aidown() {
+  pkill -f "headroom proxy" && echo "Headroom stopped" || echo "Headroom wasn't running"
+  pkill -f omniroute && echo "OmniRoute stopped" || echo "OmniRoute wasn't running"
+}
